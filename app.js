@@ -63,25 +63,32 @@ function blocks(list, opt = {}) {
     if (b[0] === "hr") return '<div class="orn" aria-hidden="true">◆</div>';
     if (b[0] === "h") return `<h3><span class="n">${esc(b[1])}.</span> ${esc(b[2])}${b[3] ? ` <em>(${esc(b[3])})</em>` : ""}</h3>`;
     if (b[0] === "li") return `<p class="li"><b>${esc(b[1])}.</b>${esc(b[2])}</p>`;
-    if (opt.stage) return b[1].split(/(\([^)]*\))/).filter(x => x.trim()).map(x => x.startsWith("(") ? `<p class="stage">${esc(x)}</p>` : `<p>${esc(x.trim())}</p>`).join("");
+    if (opt.stage) return b[1].split(/(\([^)]*\))|(?<![A-ZÁÉÍÓÚÑ])\s(?=[A-ZÁÉÍÓÚÑ][A-ZÁÉÍÓÚÑ ]{3,}:)/).filter(x => x && x.trim()).map(x => x.startsWith("(") ? `<p class="stage">${esc(x)}</p>` : `<p>${esc(x.trim())}</p>`).join("");
     return `<p>${esc(b[1])}</p>`;
   }).join("");
 }
 const sheet = (title, by, body, foot = "") => `<article class="sheet"><h2>${title}</h2>${by ? `<div class="byline">${by}</div>` : ""}<div class="orn" aria-hidden="true">◆</div>${body}${foot ? `<p class="foot">${foot}</p>` : ""}</article>`;
 const EMBLEMS = {
   snowglobe: `<svg class="emb" viewBox="0 0 112 128" role="img" aria-label="Emblema del caso"><defs><radialGradient id="gl" cx="38%" cy="32%" r="70%"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset=".6" stop-color="#cfe2e6" stop-opacity=".18"/><stop offset="1" stop-color="#9fbcc2" stop-opacity=".35"/></radialGradient><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#7c5c22"/><stop offset=".45" stop-color="#e2bf6e"/><stop offset="1" stop-color="#6d4f1c"/></linearGradient></defs><ellipse cx="56" cy="122" rx="44" ry="5" fill="#000" opacity=".3"/><circle cx="56" cy="52" r="44" fill="#0f241d"/><path d="M40 78 l16-28 16 28z" fill="#2e6b4f"/><path d="M45 66 l11-20 11 20z" fill="#3d8a65"/><rect x="53" y="78" width="6" height="7" fill="#5a3a1c"/><path d="M30 86 q26 -10 52 0 v6 h-52z" fill="#e9eef0"/><g fill="#fff"><circle cx="30" cy="40" r="1.6"/><circle cx="72" cy="30" r="1.4"/><circle cx="80" cy="58" r="1.8"/><circle cx="38" cy="62" r="1.2"/><circle cx="62" cy="40" r="1.1"/><circle cx="48" cy="28" r="1.5"/></g><circle cx="56" cy="52" r="44" fill="url(#gl)" stroke="#e8dcc0" stroke-opacity=".6" stroke-width="1.5"/><path d="M60 9 l6 14 -9 6 8 10 -6 9" fill="none" stroke="#fff" stroke-width="1.4" opacity=".85"/><path d="M22 94 h68 l8 22 h-84z" fill="url(#br)"/><rect x="14" y="112" width="84" height="8" rx="2" fill="#5e4418"/><path d="M50 104 l6 -5 6 5 -6 5z" fill="#8f1d21"/></svg>`,
+  sanatorio: `<svg class="emb" viewBox="0 0 112 128" role="img" aria-label="Emblema del caso"><ellipse cx="56" cy="122" rx="46" ry="5" fill="#000" opacity=".3"/><circle cx="80" cy="26" r="14" fill="#e9e4d4"/><circle cx="86" cy="22" r="12" fill="var(--dark)"/><path d="M10 116 V62 h22 V44 l24 -16 24 16 v18 h22 v54z" fill="#0c1424" stroke="#9fb3d1" stroke-opacity=".5"/><path d="M56 28 v-12 M50 20 h12" stroke="#9fb3d1" stroke-width="2"/><g fill="#26344d"><rect x="16" y="70" width="8" height="10"/><rect x="16" y="88" width="8" height="10"/><rect x="88" y="70" width="8" height="10"/><rect x="88" y="88" width="8" height="10"/><rect x="40" y="54" width="8" height="10"/><rect x="64" y="70" width="8" height="10"/><rect x="40" y="88" width="8" height="10"/></g><rect x="64" y="54" width="8" height="10" fill="#e2bf6e"/><rect x="40" y="70" width="8" height="10" fill="#e2bf6e" opacity=".55"/><path d="M50 116 v-16 a6 6 0 0 1 12 0 v16z" fill="#05080f"/><path d="M52 112 l4 -6 4 6 -4 6z" fill="var(--accent)"/></svg>`,
   app: `<svg class="emb" viewBox="0 0 112 128" role="img" aria-label="Sospechosos"><ellipse cx="56" cy="122" rx="40" ry="5" fill="#000" opacity=".3"/><circle cx="48" cy="50" r="32" fill="none" stroke="#e2bf6e" stroke-width="9"/><circle cx="48" cy="50" r="27" fill="#fff" opacity=".12"/><path d="M71 74 l26 30" stroke="#e2bf6e" stroke-width="13" stroke-linecap="round"/><path d="M48 34 l12 16 -12 16 -12 -16z" fill="#c0392b"/></svg>`
 };
-function snow() { let h = ""; for (let i = 0; i < 46; i++) h += `<circle cx="${(i * 97) % 100}%" cy="${(i * 53) % 100}%" r="${0.6 + (i % 4) * 0.5}" fill="#fff"/>`; return `<svg class="snow" aria-hidden="true">${h}</svg>`; }
+function sky(kind) {
+  let h = "";
+  if (kind === "snow") for (let i = 0; i < 46; i++) h += `<circle cx="${(i * 97) % 100}%" cy="${(i * 53) % 100}%" r="${0.6 + (i % 4) * 0.5}" fill="#fff"/>`;
+  else if (kind === "rain") for (let i = 0; i < 60; i++) { const x = (i * 97) % 100, y = (i * 53) % 100; h += `<line x1="${x}%" y1="${y}%" x2="${x - 0.8}%" y2="${y + 7}%" stroke="#bcd0ee" stroke-width="1"/>`; }
+  else return "";
+  return `<svg class="snow" aria-hidden="true">${h}</svg>`;
+}
 function applyTheme(c) {
   const t = (c && c.theme) || {};
   document.documentElement.style.setProperty("--dark", t.dark || "#173329");
   document.documentElement.style.setProperty("--accent", t.accent || "#8f1d21");
   document.querySelector('meta[name=theme-color]').setAttribute("content", t.dark || "#173329");
 }
-function header({ kicker, title, who = "", status = "", emblem = "app", small = false, flakes = false }) {
+function header({ kicker, title, who = "", status = "", emblem = "app", small = false, flakes = "" }) {
   $("#top").className = "top" + (small ? " small" : "");
-  $("#top").innerHTML = (flakes ? snow() : "") + `<div class="in">${EMBLEMS[emblem] || EMBLEMS.app}<div><div class="k">${kicker}</div><h1>${title}</h1>${who ? `<div class="who">${who}</div>` : ""}</div></div>${status ? `<div class="status">${status}</div>` : ""}`;
+  $("#top").innerHTML = sky(flakes) + `<div class="in">${EMBLEMS[emblem] || EMBLEMS.app}<div><div class="k">${kicker}</div><h1>${title}</h1>${who ? `<div class="who">${who}</div>` : ""}</div></div>${status ? `<div class="status">${status}</div>` : ""}`;
 }
 const caseCache = {};
 async function loadCase(id) {
@@ -240,7 +247,7 @@ function startGame(code) {
   function vInforme() { return sheet("Informe de la inspectora", "A la vista de todos desde el principio", S.cs.informe.map((src, i) => `<img class="docimg" data-zoom src="${esc(src)}" alt="${i ? "Diagrama de la escena del crimen" : "Informe del caso"}">`).join("") + `<p class="foot">Toca una imagen para ampliarla.</p>`); }
   function vDossier() { const m = S.manual; return sheet("Dossier Personal", `${esc(m.fullname)} · ${esc(m.sub)}`, blocks(m.dossier), "Léelo en privado. «Tu sórdida realidad» se oculta el mayor tiempo posible."); }
   function vCinta() {
-    return sheet("La Cinta", esc(S.cs.cinta_by || ""), (isHost() ? tapeControls(S.st.audio_url, S.tapeLocal) : "") + blocks(S.cs.cinta, { stage: true }),
+    return sheet("La Cinta", esc(S.cs.cinta_by || ""), (isHost() ? tapeControls(S.st.audio_url, S.tapeLocal, S.cs.audio) : "") + blocks(S.cs.cinta, { stage: true }),
       isHost() ? "Ponla desde aquí o desde la vista de mesa, o léela en voz alta." : "Escúchala con atención: contiene mucha información.");
   }
   function clueCard(k) {
@@ -293,7 +300,7 @@ function startGame(code) {
 
   function render() {
     const st = S.st, cs = S.cs, p = st.phase;
-    header({ kicker: esc(cs.kicker), title: esc(cs.title), emblem: cs.emblem, small: p > 0, flakes: cs.emblem === "snowglobe",
+    header({ kicker: esc(cs.kicker), title: esc(cs.title), emblem: cs.emblem, small: p > 0, flakes: cs.sky,
       who: st.me ? `Juegas como <b>${esc(cs.cast[st.me.ch].fullname)}</b>.` : "Elige tu papel para abrir tu manual.",
       status: `<span class="pill">${esc(PHASES[p])}${p === 9 ? ` · ${st.sol} de ${st.sol_total}` : ""}</span><span>Partida <span class="code">${esc(code)}</span></span>` });
     if (p !== S.seenPhase) { S.view = defaultView(); S.seenPhase = p; S.editing = false; }
@@ -383,10 +390,10 @@ function startGame(code) {
 
 /* ---------- piezas compartidas por jugador y mesa ---------- */
 function audioPlaying() { return [...document.querySelectorAll("#main audio")].some(a => !a.paused && !a.ended); }
-function tapeControls(url, localUrl) {
-  const src = localUrl || url, canUpload = !!LS.get("org");
+function tapeControls(url, localUrl, caseAudio) {
+  const src = localUrl || url || caseAudio || "", canUpload = !!LS.get("org");
   return `<div class="tape"><label for="tapeFile">Tu grabación de la cinta</label><input type="file" id="tapeFile" accept="audio/*">
-    ${src ? `<audio controls preload="none" src="${esc(src)}"></audio><p class="sub">${src === url ? "Guardada en la partida: suena también desde la tablet." : "Sólo en este dispositivo."}</p>` : `<p class="sub">${canUpload ? "Elige el archivo de audio (MP3, M4A, nota de voz…). Se guarda en la partida para que puedas ponerlo también desde la tablet." : "Elige el archivo de audio: sonará en este dispositivo. Para guardarlo en la partida, súbelo desde el móvil donde entraste como organizador."}</p>`}
+    ${src ? `<audio controls preload="none" src="${esc(src)}"></audio><p class="sub">${src === localUrl ? "Sólo en este dispositivo." : src === url ? "Guardada en la partida: suena también desde la tablet." : "La cinta viene incluida con el caso. Si quieres otra grabación, elige un archivo."}</p>` : `<p class="sub">${canUpload ? "Elige el archivo de audio (MP3, M4A, nota de voz…). Se guarda en la partida para que puedas ponerlo también desde la tablet." : "Elige el archivo de audio: sonará en este dispositivo. Para guardarlo en la partida, súbelo desde el móvil donde entraste como organizador."}</p>`}
     <div class="row"><button class="btn small" type="button" data-speak>${src ? "O usar la voz del dispositivo" : "Sin grabación: voz del dispositivo"}</button><button class="btn small" type="button" data-hush>Detener la voz</button></div></div>`;
 }
 async function handleTapeFile(input, code, key, cs, onLocal) {
@@ -450,7 +457,7 @@ function startMesa(code) {
     if (p === 0) return sheet("Entrad en la partida", "", `<p style="text-align:center">Abrid la app y escribid este código, o usad el enlace que os ha mandado el anfitrión.</p><div class="bigcode">${esc(code)}</div><p class="sub" style="text-align:center">${esc(shareLink(code))}</p>`);
     if (p === 1) return sheet("La Escena", esc(cs.byline_escena || ""), blocks(cs.escena)) + sheet("Informe y plano", "", cs.informe.map(s => `<img class="docimg" data-zoom src="${esc(s)}" alt="Documento del caso">`).join(""));
     if (p === 2) return sheet("Presentaciones", "Cada uno se presenta: nombre, cargo, jersey y dónde dice que estuvo", st.players.map(pl => `<h3>${esc(cs.cast[pl.ch].fullname)} <em>(${esc(pl.name)})</em></h3><p>${esc(cs.cast[pl.ch].sub)}</p>`).join("") || "<p>Nadie ha elegido papel todavía.</p>");
-    if (p === 3) return sheet("La Cinta", esc(cs.cinta_by || ""), (key ? tapeControls(st.audio_url, S.tapeLocal) : "") + blocks(cs.cinta, { stage: true }));
+    if (p === 3) return sheet("La Cinta", esc(cs.cinta_by || ""), (key ? tapeControls(st.audio_url, S.tapeLocal, cs.audio) : "") + blocks(cs.cinta, { stage: true }));
     if (p >= 4 && p <= 7) {
       const g = st.shared.length ? `<div class="gallery">${st.shared.slice().reverse().map(k => `<figure>${S.clueImg[k.id] ? `<img class="docimg" data-zoom src="${S.clueImg[k.id]}" alt="Pista de ${esc(k.ch)}">` : ""}<figcaption>${esc(k.ch)} · Acto ${ACTN[k.act]}</figcaption></figure>`).join("")}</div>` : "<p>Todavía no se ha enseñado ninguna pista secreta.</p>";
       return `<div class="curtain"><h2>${esc(PHASES[p])}</h2><p>Leed vuestro acto en el móvil y contad lo que sabéis sobre los demás.</p></div>` + sheet("Pistas a la vista", "Las más recientes primero", g)
@@ -461,7 +468,7 @@ function startMesa(code) {
   }
   function render() {
     const st = S.st, cs = S.cs, p = st.phase;
-    header({ kicker: esc(cs.kicker) + " · Vista de mesa", title: esc(cs.title), emblem: cs.emblem, small: true, flakes: cs.emblem === "snowglobe",
+    header({ kicker: esc(cs.kicker) + " · Vista de mesa", title: esc(cs.title), emblem: cs.emblem, small: true, flakes: cs.sky,
       status: `<span class="pill">${esc(PHASES[p])}${p === 9 ? ` · ${st.sol} de ${st.sol_total}` : ""}</span><span>Partida <span class="code">${esc(code)}</span></span>` });
     const byCh = {}; for (const pl of st.players) byCh[pl.ch] = pl;
     const nextLabel = p < 9 ? "Pasar a: " + PHASES[p + 1] : st.sol < st.sol_total ? `Abrir la solución Nº ${st.sol + 1}` : "Fin de la partida";

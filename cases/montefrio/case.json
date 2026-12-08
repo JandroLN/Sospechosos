@@ -1,0 +1,94 @@
+{
+ "id": "montefrio",
+ "title": "Noche en Montefrío",
+ "kicker": "Misterio para seis sospechosos · El último especial de «Umbral»",
+ "byline_escena": "Viernes 13 de noviembre · Sanatorio de Montefrío",
+ "cinta_by": "Discurso del sargento Florentino Cachaza, de la Guardia Civil",
+ "order": [
+  "Ángel",
+  "Claudia",
+  "Cordura",
+  "Hugo",
+  "Inés",
+  "Nacho"
+ ],
+ "cast": {
+  "Ángel": {
+   "fullname": "Ángel Velo",
+   "sub": "Médium y sensitivo"
+  },
+  "Claudia": {
+   "fullname": "Claudia Ventanas",
+   "sub": "Copresentadora y subdirectora de «Umbral»"
+  },
+  "Cordura": {
+   "fullname": "Dr. Ramón Cordura",
+   "sub": "Psiquiatra forense"
+  },
+  "Hugo": {
+   "fullname": "Hugo Senda",
+   "sub": "Reportero de campo"
+  },
+  "Inés": {
+   "fullname": "Inés Pluma",
+   "sub": "Escritora, grafóloga e investigadora de enigmas históricos"
+  },
+  "Nacho": {
+   "fullname": "Nacho Negrete",
+   "sub": "Periodista de crónica negra y desapariciones"
+  }
+ },
+ "reglas": [
+  [
+   "p",
+   "Estás a punto de convertirte en sospechoso de asesinato, igual que todos los demás que participan en este juego. Sólo puedes demostrar tu inocencia probando la culpabilidad de otro. Este Manual de Pistas contiene la información necesaria para conseguirlo. No debes enseñarlo a ninguno de los otros sospechosos. El juego es un rompecabezas que tenéis que resolver entre todos. Tu manual contiene pistas que sólo tú conoces y que son vitales para resolver el misterio. En cada acto encontrarás dos tipos de hechos: Hechos que conoces sobre ti mismo. No los ofrezcas. Si te preguntan, pue-"
+  ],
+  [
+   "p",
+   "des mostrarte evasivo, contestar con otra pregunta o cambiar de tema, pero no puedes mentir. Hechos que conoces sobre los demás. Debes revelarlos con claridad durante"
+  ],
+  [
+   "p",
+   "ese acto."
+  ],
+  [
+   "p",
+   "No pases a un nuevo acto hasta que tu anfitrión anuncie que el anterior ha concluido. Algunos actos te pedirán que abras una Pista Secreta: está dentro de tu manual, justo después de ese acto. Ábrela entonces y compártela con todos. Puede que tu manual te haga parecer culpable. No te asustes. Y recuerda: en el Acto Cuarto, alguien descubrirá algo terrible sobre sí mismo. Recuerda, tienes que atrapar a un asesino. ¡Sé inquisitivo, agresivo! ¡Sé suspicaz! ¡Ejercita tu materia gris!"
+  ]
+ ],
+ "escena": [
+  [
+   "p",
+   "Es la noche del viernes 13 de noviembre en el Sanatorio de Montefrío, un antiguo hospital para tuberculosos abandonado desde 1975 en lo alto de la sierra. El equipo de «Umbral», el programa de misterio más visto de la madrugada, graba aquí un especial: «Noche en Montefrío». Su presentador estrella, Íñigo Penumbra, lleva semanas anunciándolo como «la noche que cambiará la historia de lo inexplicable». Al llegar, Íñigo requisó todos los móviles («nada de distracciones») y los guardó en una caja en la unidad móvil, aparcada en el patio con el equipo técnico. Aquí arriba no hay cobertura de todos modos. A las 00:00 en punto, la unidad móvil cortó la luz de todo el edificio: el Apagón. Cada miembro del equipo debía pasar diez minutos solo y a oscuras, con una grabadora de psicofonías, en una sala distinta. Claudia, en la capilla; Hugo, en el depósito del sótano; Inés, en el archivo de la segunda planta; el doctor Cordura, en el viejo quirófano; Ángel, en la habitación 112; y Nacho, en el despacho del director médico. Íñigo se reservó la sala más temida: la Sala de Electroterapia, en la primera planta. A las 00:10 volvió la luz. Íñigo no contestó por el walkie. A las 00:12 lo encontraron en el suelo de la Sala de Electroterapia, junto a la vieja máquina de electrochoques, con la cabeza ensangrentada. Olía a quemado. Fuera, la tormenta ha cortado con un desprendimiento la única carretera del valle. Pasada la una de la madrugada, unos faros suben despacio por el camino del sanatorio…"
+  ],
+  [
+   "hr"
+  ],
+  [
+   "p",
+   "Se oye un motor, una puerta de coche y unos pasos sin ninguna prisa."
+  ]
+ ],
+ "cinta": [
+  [
+   "p",
+   "(Truenos. Lluvia sobre un tejado de chapa. Un motor que se para. Una puerta de coche. Pasos lentos sobre la grava. Música de órgano, lejana.) VOZ DEL VIGILANTE: «Sargento… Están todos en el vestíbulo.» SARGENTO CACHAZA: Buenas noches. O buenos días, que ya no sé ni qué hora es."
+  ],
+  [
+   "p",
+   "Florentino Cachaza, sargento de la Guardia Civil, puesto de Montefrío. Siéntense, siéntense, que esto va para largo. A ver… (papeles) …déjenme que lo ponga en orden. Me han sacado de la cama a la una de la madrugada, he subido el puerto con esta tormenta y en la curva del Ahorcado se ha venido abajo media montaña. Así que la carretera está cortada. Ni ustedes bajan ni yo subo otra vez. Estamos aquí todos juntitos hasta que amanezca. Qué bonito. Bueno, a lo que iba. Que se me olvida lo importante. (Carraspea.) El señor Íñigo Penumbra, el de la tele, el de las caras serias y los fantasmas… pues está muerto. Lo han encontrado a las doce y doce en la Sala de Electroterapia, ahí arriba, en el suelo, con la cabeza abierta y una manivela de hierro al lado. De la máquina esa de los calambrazos. Una cosa espantosa. Y olía a chamusquina, que eso nadie me lo ha sabido explicar todavía. Y fíjense ustedes qué casualidad: justo cuando se quedan diez minutos a oscuras, cada uno en un cuarto, con una grabadorita, para escuchar a los muertos. Pues mire usted, el muerto ha sido él. (Pausa.) A mí estas cosas de los espíritus no me van. Yo soy más de lo que se ve. Y lo que se ve es esto. Los del camión, el realizador, los dos cámaras y el chaval del sonido, estuvieron los cuatro juntos en la unidad móvil, mirando las pantallas en negro, sin moverse. El vigilante, en la verja con el perro, que ése no deja pasar ni a una lagartija. Por la verja no ha entrado ni salido nadie. Los teléfonos, en una caja, que me han dicho que se los quitó el difunto. Muy previsor. Así que, echen ustedes la cuenta: dentro de este edificio, a oscuras, sólo estaban ustedes seis. Seis. (Pausa.) Y por lo que me cuentan en el pueblo, el señor Penumbra no era lo que se dice querido. Aquí arriba todavía hay quien se acuerda de la muchacha aquella de 2011, la"
+  ]
+ ],
+ "informe": [
+  "cases/montefrio/img/informe.webp",
+  "cases/montefrio/img/plano.webp"
+ ],
+ "theme": {
+  "dark": "#152238",
+  "accent": "#2a4f8a",
+  "brass": "#b38a3e"
+ },
+ "emblem": "sanatorio",
+ "sky": "rain",
+ "audio": "cases/montefrio/cinta.mp3"
+}
