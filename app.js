@@ -16,7 +16,10 @@ const ERR = {
   fuera_de_plazo: "Ahora no se pueden hacer acusaciones.",
   pista_sellada: "Esa pista todavía está sellada.",
   sin_personaje: "Primero elige tu personaje.",
-  caso_no_existe: "Ese caso no está instalado en la base de datos."
+  caso_no_existe: "Ese caso no está instalado en la base de datos.",
+  contrasena_mala: "Contraseña incorrecta.",
+  sin_contrasena: "Todavía no hay contraseña de organizador: ejecuta 04-contrasena.sql en Supabase.",
+  no_eres_organizador: "La contraseña de organizador ha cambiado: vuelve a escribirla."
 };
 
 const $ = s => document.querySelector(s);
@@ -44,9 +47,9 @@ async function rpc(fn, args = {}) {
   if (!r.ok) { const m = (j && (j.message || j.msg)) || ("Error " + r.status); throw new Error(ERR[m] || m); }
   return j;
 }
-async function uploadAudio(file, code) {
+async function uploadAudio(file, code, folder) {
   const ext = (file.name.split(".").pop() || "mp3").toLowerCase().replace(/[^a-z0-9]/g, "").slice(0, 5) || "mp3";
-  const name = `${code}-${Date.now()}.${ext}`;
+  const name = `${folder}/${code}-${Date.now()}.${ext}`;
   const r = await fetch(`${API}/storage/v1/object/cintas/${name}`, { method: "POST", headers: headers({ "Content-Type": file.type || "audio/mpeg" }), body: file });
   if (!r.ok) { const j = await r.json().catch(() => null); throw new Error((j && (j.message || j.error)) || "No se ha podido subir el audio."); }
   return `${API}/storage/v1/object/public/cintas/${name}`;
@@ -125,22 +128,36 @@ async function vHome() {
   let cases = [];
   try { cases = await (await fetch("cases/index.json", { cache: "no-cache" })).json(); } catch (e) {}
   const recent = LS.get("recent", []).slice(0, 4);
+  const org = LS.get("org");
   const hosts = LS.get("hosts", {});
   $("#main").innerHTML = `<div class="home">
     ${sheet("Unirme a una partida", "", `<form id="joinForm"><label for="codeIn">Código de la partida</label><input id="codeIn" class="codein" maxlength="5" autocomplete="off" autocapitalize="characters" inputmode="latin" placeholder="ABCDE" required><div class="row"><button class="btn main" type="submit">Entrar</button></div></form>
       <p class="sub">Te lo da quien organiza. Si te han mandado un enlace, ábrelo y entrarás directamente.</p>`)}
-    ${sheet("Organizar una partida", "", cases.length ? `<label for="caseSel">Caso</label><select id="caseSel">${cases.map(c => `<option value="${esc(c.id)}">${esc(c.title)} · ${esc(c.players)} jugadores</option>`).join("")}</select>
-      <div class="row"><button class="btn main" id="create">Crear partida</button></div><p class="sub">Este móvil será el del anfitrión: tendrá el mando para pasar de acto. Tú también juegas: el mando no enseña nada de los manuales ni de las soluciones.</p>`
-      : `<p class="warn">No hay casos instalados en la app.</p>`)}
+    ${sheet("Organizar una partida", "", !cases.length ? `<p class="warn">No hay casos instalados en la app.</p>`
+      : !org ? `<form id="orgForm"><label for="orgPass">Contraseña de organizador</label><input id="orgPass" type="password" autocomplete="current-password" required>
+          <div class="row"><button class="btn main" type="submit">Entrar como organizador</button></div></form><p class="sub">Sólo hace falta para crear partidas. Este móvil la recordará.</p>`
+      : `<label for="caseSel">Caso</label><select id="caseSel">${cases.map(c => `<option value="${esc(c.id)}">${esc(c.title)} · ${esc(c.players)} jugadores</option>`).join("")}</select>
+      <div class="row"><button class="btn main" id="create">Crear partida</button><button class="btn small" id="orgOut" type="button">Olvidar la contraseña aquí</button></div><p class="sub">Este móvil será el del anfitrión: tendrá el mando para pasar de acto. Tú también juegas: el mando no enseña nada de los manuales ni de las soluciones.</p>`)}
     ${recent.length ? sheet("Tus partidas", "", recent.map(r => `<div class="row"><a class="btn" href="#${esc(r.code)}">${esc(r.code)} · ${esc(r.title || "")}${hosts[r.code] ? " · anfitrión" : ""}</a>${hosts[r.code] ? `<a class="btn small" href="#mesa/${esc(r.code)}">Vista de mesa</a>` : ""}</div>`).join("")) : ""}
   </div>`;
   $("#joinForm").addEventListener("submit", e => { e.preventDefault(); const c = $("#codeIn").value.trim().toUpperCase(); if (/^[A-Z]{5}$/.test(c)) location.hash = c; else toast("El código tiene cinco letras."); });
+  const of = $("#orgForm");
+  if (of) of.addEventListener("submit", async e => {
+    e.preventDefault();
+    const b = of.querySelector("button"); b.disabled = true;
+    try { LS.set("org", await rpc("organizer_login", { p_pass: $("#orgPass").value })); vHome(); }
+    catch (err) { toast(err.message); b.disabled = false; }
+  });
+  const oo = $("#orgOut");
+  if (oo) oo.addEventListener("click", () => { LS.set("org", null); vHome(); });
   const cb = $("#create");
   if (cb) cb.addEventListener("click", async () => {
     cb.disabled = true;
     try {
       const id = $("#caseSel").value;
-      const g = await rpc("create_game", { p_case: id });
+      let g;
+      try { g = await rpc("create_game", { p_case: id, p_org: org.org_key }); }
+      catch (err) { if (/contraseña de organizador/.test(err.message)) { LS.set("org", null); vHome(); } throw err; }
       const h = LS.get("hosts", {}); h[g.code] = g.host_key; LS.set("hosts", h);
       const audio = LS.get("audio", {})[id];
       if (audio) { try { await rpc("host_set_audio", { p_code: g.code, p_key: g.host_key, p_url: audio }); } catch (e) {} }
@@ -165,7 +182,7 @@ function startGame(code) {
   async function poll() {
     if (!alive) return;
     try {
-      const st = await rpc("game_state", { p_code: code, p_token: token });
+      const st = await rpc("game_state", { p_code: code, p_token: token, p_key: S.hostKey });
       if (!alive) return;
       if (!S.cs) { S.cs = await loadCase(st.case_id); applyTheme(S.cs); remember(code, S.cs.title); }
       const changed = JSON.stringify(st) !== JSON.stringify(S.st);
@@ -367,16 +384,18 @@ function startGame(code) {
 /* ---------- piezas compartidas por jugador y mesa ---------- */
 function audioPlaying() { return [...document.querySelectorAll("#main audio")].some(a => !a.paused && !a.ended); }
 function tapeControls(url, localUrl) {
-  const src = url || localUrl;
+  const src = localUrl || url, canUpload = !!LS.get("org");
   return `<div class="tape"><label for="tapeFile">Tu grabación de la cinta</label><input type="file" id="tapeFile" accept="audio/*">
-    ${src ? `<audio controls preload="none" src="${esc(src)}"></audio><p class="sub">${url ? "Guardada en la partida: suena también desde la tablet." : "Sólo en este dispositivo."}</p>` : `<p class="sub">Elige el archivo de audio (MP3, M4A, nota de voz…). Se guarda en la partida para que puedas ponerlo desde la tablet.</p>`}
+    ${src ? `<audio controls preload="none" src="${esc(src)}"></audio><p class="sub">${src === url ? "Guardada en la partida: suena también desde la tablet." : "Sólo en este dispositivo."}</p>` : `<p class="sub">${canUpload ? "Elige el archivo de audio (MP3, M4A, nota de voz…). Se guarda en la partida para que puedas ponerlo también desde la tablet." : "Elige el archivo de audio: sonará en este dispositivo. Para guardarlo en la partida, súbelo desde el móvil donde entraste como organizador."}</p>`}
     <div class="row"><button class="btn small" type="button" data-speak>${src ? "O usar la voz del dispositivo" : "Sin grabación: voz del dispositivo"}</button><button class="btn small" type="button" data-hush>Detener la voz</button></div></div>`;
 }
 async function handleTapeFile(input, code, key, cs, onLocal) {
   const f = input.files && input.files[0]; if (!f) return;
+  const org = LS.get("org");
+  if (!org) { onLocal(URL.createObjectURL(f)); return; }
   toast("Subiendo la grabación…");
   try {
-    const url = await uploadAudio(f, code);
+    const url = await uploadAudio(f, code, org.folder);
     await rpc("host_set_audio", { p_code: code, p_key: key, p_url: url });
     const a = LS.get("audio", {}); a[cs.id] = url; LS.set("audio", a);
     toast("Grabación guardada en la partida.");
@@ -416,7 +435,7 @@ function startMesa(code) {
   async function poll() {
     if (!alive) return;
     try {
-      const st = await rpc("game_state", { p_code: code, p_token: "mesa-" + token });
+      const st = await rpc("game_state", { p_code: code, p_token: "mesa-" + token, p_key: key });
       if (!S.cs) { S.cs = await loadCase(st.case_id); applyTheme(S.cs); remember(code, S.cs.title); }
       const changed = JSON.stringify(st) !== JSON.stringify(S.st); S.st = st;
       const sk = st.phase >= 9 ? String(st.sol) : "";
