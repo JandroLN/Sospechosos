@@ -1,0 +1,76 @@
+{
+ "id": "bola-de-nieve",
+ "title": "El Asesinato de la Bola de Nieve",
+ "kicker": "Misterio para seis sospechosos · Juguetes Frostwick",
+ "byline_escena": "Viernes 18 de diciembre · Juguetes Frostwick",
+ "cinta_by": "Discurso de la inspectora Carol Winters",
+ "order": [
+  "Celeste",
+  "Holly",
+  "Ivy",
+  "Noelle",
+  "Jasper",
+  "Cal"
+ ],
+ "cast": {
+  "Celeste": {
+   "fullname": "Celeste Frostwick",
+   "sub": "Copropietaria y directora comercial, prima de Nick · Jersey: Verde, con una estrella que parpadea"
+  },
+  "Holly": {
+   "fullname": "Holly Ashford",
+   "sub": "Diseñadora jefe de juguetes · Jersey: Galleta de jengibre"
+  },
+  "Ivy": {
+   "fullname": "Ivy Lindqvist",
+   "sub": "Asistente de Nick · Jersey: Bastones de caramelo"
+  },
+  "Noelle": {
+   "fullname": "Noelle Baptiste",
+   "sub": "Responsable de Personas y Cultura, organizadora de la fiesta · Jersey: Copos de nieve"
+  },
+  "Jasper": {
+   "fullname": "Jasper Lin",
+   "sub": "Director financiero · Jersey: Azul marino liso"
+  },
+  "Cal": {
+   "fullname": "Cal Moss",
+   "sub": "Jefe de almacén · Jersey: Un árbol con lucecitas de verdad"
+  }
+ },
+ "reglas": [
+  [
+   "p",
+   "Estás a punto de convertirte en sospechoso de asesinato, igual que todos los demás invitados. Ni siquiera tú sabes con seguridad quién lo hizo. Sólo podrás demostrar tu inocencia descubriendo al culpable. Este Manual de Pistas contiene todo lo que tu personaje sabe: no se lo enseñes a nadie. El misterio es un rompecabezas que todos tenéis que resolver juntos. Tu manual contiene piezas que sólo tú conoces. En cada acto tendrás dos tipos de hechos: Hechos que conoces sobre ti mismo. No los ofrezcas. Si alguien te pregunta directamente por ellos, puedes mostrarte evasivo, contestar con otra pregunta o cambiar de tema… pero nunca mentir. Hechos que conoces sobre los demás. Debes revelarlos con claridad durante ese acto, aunque comprometan a alguien que te cae bien. Nadie puede mentir sobre lo que dice su manual. Lo que sí puedes hacer es sospechar, especular, acusar y defenderte a gusto. El juego tiene cuatro actos. No pases a un acto nuevo hasta que tu anfitrión anuncie que el anterior ha terminado. La solución va después del cuarto acto: no la mires hasta que te lo indiquen. Algunos actos te pedirán que abras una Pista Secreta sellada con tu nombre. Ábrela en ese momento y compártela con todos. Puede que en algún momento tu propio manual te haga parecer culpable. No te asustes y no saques conclusiones precipitadas. Recuerda que tienes que atrapar a un asesino. ¡Sé curioso e insistente! ¡Desconfía de todos!"
+  ]
+ ],
+ "escena": [
+  [
+   "p",
+   "Es el viernes 18 de diciembre en Juguetes Frostwick, un taller familiar de juguetes instalado en un viejo almacén de ladrillo. Toda la plantilla se ha quedado hasta tarde para la fiesta de Navidad: chocolate caliente, un fotomatón al pie de la escalera del altillo, una mesa para hacer adornos y el famoso Desfile de Jerséis Feos. Cada año, el director general, Nick Frostwick, se disfraza de Papá Noel. A las 19:45 subió por la escalera al almacén del altillo para cambiarse, prometiendo «un gran anuncio sobre el futuro de Frostwick» a las 20:00 en punto. Todos conocéis el rumor: Nick va a vender la empresa al Grupo Gloworth, una gigantesca cadena de jugueterías. Los jerséis de esta noche son espectaculares. Celeste lleva su célebre jersey verde con una estrella que parpadea, el que ganó el premio al Jersey Más Brillante el año pasado. Cal luce un árbol cubierto de lucecitas de verdad. Holly va de galleta de jengibre, Ivy con bastones de caramelo, Noelle con copos de nieve y Jasper, como siempre, de azul marino liso. A las 19:50 se apagaron las luces y empezó el desfile. A las 20:00 no apareció ningún Papá Noel. A las 20:10, Bernie, el vigilante, subió al altillo y encontró a Nick en el suelo del almacén, con el pesado Premio Bola de Nieve de latón roto a su lado. Este año Nick Frostwick no repartirá regalos. Las puertas están cerradas. Nadie sale hasta que llegue la policía."
+  ],
+  [
+   "hr"
+  ],
+  [
+   "p",
+   "Una mujer de mirada cansada, con el abrigo cubierto de nieve, entra en la sala. Todos os volvéis cuando empieza a hablar."
+  ]
+ ],
+ "cinta": [
+  [
+   "p",
+   "(Sonido de puerta. Pasos. Una voz cansada, grave, sin prisas.) Buenas noches. Soy la inspectora Carol Winters, de la Brigada de Homicidios. Quítense los gorros de Papá Noel, por favor. Esta noche ya no hay nada que celebrar. Hace un rato, a las ocho y diez, su vigilante, el señor Bernie Holt, subió al almacén del altillo y encontró a Nick Frostwick en el suelo. Muerto. Un golpe en la cabeza. A su lado estaba el Premio Bola de Nieve, ese trofeo de latón que tanto le gustaba enseñar. La bola está hecha añicos y su agua, con purpurina plateada, ha empapado el suelo. Les diré lo que sé, que de momento no es mucho. A las siete y cuarenta y cinco el señor Frostwick subió a cambiarse. A las siete y cincuenta y dos envió un mensaje desde su móvil: a esa hora estaba vivo. A las ocho y diez, no. En medio hubo un desfile, con las luces apagadas. Muy oportuno. Al altillo sólo se sube por esa escalera de ahí, junto al fotomatón. El montacargas lleva desde octubre con un cartel de «averiado». Eso dice el cartel. Y el fotomatón, por cierto, apunta a la escalera e imprime la hora en cada tira. Las estamos revisando. Una cosa más. En el saco de Papá Noel estaban las tarjetas del discurso de las ocho. La primera está rota por la mitad. En el trozo que tenemos, con la letra del señor Frostwick, pone: «Decírselo a C primero». Todavía no sé quién es C. Pero lo sabré. Toda la empresa daba por hecho que esta noche Nick Frostwick anunciaba la venta al Grupo Gloworth. Por lo que he oído en los pasillos, a casi todos ustedes les iba a cambiar la vida de una forma o de otra. Y por lo que he visto en sus caras al entrar, todos tienen algo que esconder. Las puertas están cerradas. Nadie sale de aquí hasta que sepamos quién subió esa escalera. Les sugiero que empiecen a hablar entre ustedes. Si alguien miente, se acabará notando. Siempre se nota. (Pausa.) Ah, y no toquen la purpurina. (Pasos que se alejan. Puerta.)"
+  ]
+ ],
+ "informe": [
+  "cases/bola-de-nieve/img/informe.webp",
+  "cases/bola-de-nieve/img/plano.webp"
+ ],
+ "theme": {
+  "dark": "#173329",
+  "accent": "#8f1d21",
+  "brass": "#b38a3e"
+ },
+ "emblem": "snowglobe"
+}
